@@ -1,17 +1,14 @@
 public class Main {
     public static void main(String[] args) {
-        Department dep = new Department("IT");
-        Employee Ahmed = new Employee("Ahmed" , 5000 , "Manager");
-        Employee Sara = new Employee("Sara" , 3000 , "Worker");
-        dep.add(Ahmed);
-        dep.add(Sara);
-        dep.DisplayAll();
-        Department dep2 = new Department("CS");
-        Employee Alaa = new Employee("Alaa" , 15000 , "Worker");
-        Employee Menna = new Employee("Menna" , 30000 , "Manager");
-        dep2.add(Alaa);
-        dep2.add(Menna);
-        dep2.DisplayAll();
+        HyperOnlineShop hyperOnlineShop = new HyperOnlineShop();
+        hyperOnlineShop.addProduct(new Product("Phone" , 5000.0 ));
+        hyperOnlineShop.addProduct(new Product("Laptop" , 20000.0));
+        hyperOnlineShop.addProduct(new Product("Head Phones" , 1000.0));
+        BankDetails bankDetails = new BankDetails("HSBC" ,"Ahmed",1234567 );
+        hyperOnlineShop.displayProductInfo();
+        CreditCard customer = new Adapter(bankDetails);
+        hyperOnlineShop.addCreditCard(customer);
+        hyperOnlineShop.displayCreditCardInfo();
 
 
     }
